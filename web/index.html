@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingDeskQuant · Marchés</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="30" height="24" viewBox="0 0 30 24"><path stroke="currentColor" stroke-width="5" d="M3 21L11 3M12 21L20 3M21 21L27 8"/></svg> TradingDesk<span>Quant</span></strong>
+<input id="search" list="commands" placeholder="Rechercher ou HELP OF03     ⌘ K" aria-label="Recherche"><datalist id="commands"></datalist>
+<b>● DÉMO</b><time>14 MAR 2025 · 17:00 Paris</time><a href="history.html">Historique</a><button id="theme">◐ Thème</button></header>
+<main>
+<div class="bar"><h1>Marchés <small>/ Séance synthétique · hors ligne</small></h1>
+<button id="reset">Réinitialiser</button><select id="history" aria-label="Études"></select><button id="save">Sauvegarder</button><button id="export">↓ JSON</button></div>
+<div role="alert" id="error"></div>
+<div class="grid">
+<section><h2>Scanner <small>Variation 3 h</small></h2><div id="scanner"></div>
+<h2>Contrat</h2><p id="contract"></p><details><summary>Pourquoi ce résultat ?</summary><p id="why"></p><pre id="parts"></pre></details>
+</section>
+<section><div class="bar"><h2 id="symbol"></h2><select id="range" aria-label="Fenêtre"><option value="181">3 heures</option><option value="61">1 heure</option><option value="16">15 min</option></select></div>
+<div id="quote"></div><canvas aria-label="Série de prix synthétiques en USD"></canvas><div id="stats"></div></section>
+<section><h2>Ticket fictif <small id="asset"></small></h2>
+<label>Lots à ajouter<input type="number" id="lots" value="1" min="1" max="1000"></label>
+<label>Frais / lot · USD<input type="number" id="fee" step=".01" min="0"></label>
+<div id="crypto"><label>Funding / lot · USD<input type="number" id="funding" step=".01"></label>
+<label>Base après choc · USD<input type="number" id="basis" step=".01"></label></div>
+<p id="estimate"></p><button class="primary" id="add">+ Ajouter au panier</button>
+<p class="warning">Simulation uniquement · aucun ordre transmis</p></section>
+<section class="wide"><div class="bar"><h2>Portefeuille simulé</h2><label>Choc commun % <input id="shock" type="number" min="-90" max="100" step=".01"></label></div>
+<div class="scroll"><table><thead><tr><th>Instrument</th><th>Lots</th><th>Initial USD</th><th>Après USD</th><th>Initial EUR</th><th>Après EUR</th><th></th></tr></thead><tbody></tbody></table></div>
+<small>P&amp;L net · conversion fixe 1 EUR = 1,10 USD · frais appliqués à tous les lots du contrat</small></section>
+<section><h2>Impact du choc <small>EUR</small></h2><div id="impact"></div><p id="risk"></p></section>
+</div></main>
+<dialog><form method="dialog"><button>Fermer</button></form><h2 id="title"></h2><p id="help"></p><small>Spécification · moteur à construire</small></dialog>
+<script type="module" src="desk.js"></script></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingDeskQuant · Historique</title><link rel="stylesheet" href="style.css">
+<header><strong>TradingDesk<span>Quant</span></strong><a href="/">← Marchés</a><b>HISTORIQUE LOCAL</b></header>
+<main><section><h1>Rejeu et backtest · spot USD</h1>
+<p>CSV avec fuseau explicite, prix positifs et dates croissantes. Colonnes utc,bid,ask ou utc,close (lecture seule). Maximum 500 000 caractères. <a href="example.csv" download>Exemple synthétique</a></p>
+<div class="bar"><input type="file" id="file" accept=".csv" aria-label="CSV"><label>Frais par opération USD<input type="number" id="cost" min="0" step=".01" value="0"></label>
+<button id="run">Charger et simuler</button></div><p id="error" role="alert"></p>
+<p>Sans fichier, la séance utilise l’exemple synthétique. Si le milieu de fourchette monte, viser une unité, sinon zéro. Exécuter au cliché suivant, achat à l’ask et vente au bid. Valoriser au bid sans liquidation finale. Profondeur et volumes par côté indisponibles.</p>
+</section>
+<section id="report" hidden><div class="bar"><h2 id="summary"></h2><button id="prev">−1</button><button id="play">Lecture</button><button id="next">+1</button></div>
+<input type="range" min="0" id="cursor" aria-label="Instant">
+<div class="scroll"><table><thead><tr><th>UTC</th><th>Milieu / clôture</th><th>Opération</th><th>Prix exécuté</th><th>Position</th><th>Solde USD</th><th>P&amp;L USD</th></tr></thead><tbody></tbody></table></div>
+<small id="hash"></small></section></main>
+<script type="module" src="history.js"></script></html>

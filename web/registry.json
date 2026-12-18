@@ -1,0 +1,458 @@
+{
+  "OP01": [
+    "Options Time & Sales",
+    "Afficher une ligne par exécution avec heure de marché, place, identifiant, contrat, quantité, prime, sous-jacent synchronisé, bid/ask antérieurs et condition de transaction. Gérer corrections, annulations, retard et doublons. Permettre le retour au message source."
+  ],
+  "OP02": [
+    "Unusual Options Activity",
+    "Classer volume, nombre de transactions, prime et vitesse selon leurs percentiles historiques à heure, liquidité, delta et maturité comparables. Montrer l’effectif, la valeur habituelle et le seuil choisi. Séparer premières cotations et séries sans historique."
+  ],
+  "OP03": [
+    "Sweep Orders",
+    "Repérer les rafales compatibles avec un balayage de plusieurs places ou prix. Conserver les codes d’exécution officiels séparément des regroupements estimés par contrat, sens et délai. Un indicateur ISO ne suffit pas à relier toutes les jambes à un même parent."
+  ],
+  "OP04": [
+    "Block Trades",
+    "Distinguer opération de bloc déclarée suivant les règles de la place et transaction simplement importante. Filtrer par quantité, prime et percentile. Afficher la distance au milieu de fourchette, le spread et la condition de négociation."
+  ],
+  "OP05": [
+    "Split Orders",
+    "Regrouper les fractions possibles d’un ordre à l’aide des liens publiés ou d’une fenêtre paramétrable. Montrer les enfants, le prix pondéré et l’incertitude. Ne jamais comptabiliser simultanément le parent et ses enfants dans les totaux."
+  ],
+  "OP06": [
+    "Multi-Leg Flow Detection",
+    "Relier les jambes par identifiant de stratégie lorsque disponible. Sinon proposer des associations par ratios, horodatage et conditions, avec possibilité de rejet. Identifier verticaux, calendars, straddles, rolls et couvertures avec sous-jacent. Afficher débit ou crédit net si le sens est connu."
+  ],
+  "OP07": [
+    "Call/Put Premium Flow",
+    "Séparer calls et puts, achats agressifs, ventes agressives et sens inconnu. Prime brute par échange = prix coté × quantité × facteur monétaire du contrat pour les cotations linéaires. Appliquer la conversion spécifique des contrats inverses et des primes en crypto."
+  ],
+  "OP08": [
+    "Net Premium Flow",
+    "Calculer Σ(sᵢ × primeᵢ), avec s = +1 pour initiateur acheteur et −1 pour initiateur vendeur. Exclure les indéterminés du net et publier leur poids brut. Une prime nette achetée sur puts ne porte pas la même exposition qu’une prime achetée sur calls."
+  ],
+  "OP09": [
+    "Volume/Open Interest Ratio",
+    "Diviser le volume cumulé par le dernier open interest connu de la même série. Dater le dénominateur, retourner indisponible s’il est nul ou absent et distinguer activité intrajournalière de création de positions."
+  ],
+  "OP10": [
+    "Put/Call Ratio",
+    "Proposer trois ratios puts/calls séparés sur volume, open interest et prime brute, avec même univers et même fenêtre. Afficher numérateur et dénominateur, puis un historique par échéance. Aucun quotient lorsque les calls valent zéro."
+  ],
+  "OP11": [
+    "Delta Exposure (DEX)",
+    "Calculer DEX en unités du sous-jacent = Σ(nᵢ mᵢ Δᵢ) et son équivalent monétaire par multiplication par S pour les contrats linéaires. Afficher positions détenues et scénarios de marché dans deux séries distinctes."
+  ],
+  "OP12": [
+    "Vanna Exposure",
+    "Estimer la variation du delta agrégé pour +1 point de volatilité par revalorisation ou par 0,01 × Σ(nᵢ mᵢ ∂Δᵢ/∂σ) avec σ en décimal. Tracer par strike et maturité. Préciser la dynamique de surface."
+  ],
+  "OP13": [
+    "Charm Exposure",
+    "Mesurer le changement de delta pour un jour calendaire écoulé à spot et volatilité fixés. Préciser le signe de la dérivée par rapport au temps écoulé. Traiter séparément les contrats expirant avant le prochain point."
+  ],
+  "OP14": [
+    "Dealer Hedging Simulation",
+    "Simuler un portefeuille hypothétique de teneur de marché sur une grille prix × volatilité × temps. Pour une couverture delta intégrale avec un sous-jacent unitaire, ajustement = −(DEX nouveau − DEX précédent). Ajouter fréquence, seuil, liquidité, coûts et couverture partielle."
+  ],
+  "OP15": [
+    "Gamma Flip",
+    "Repérer un changement de signe du gamma agrégé entre deux observations ou deux zones adjacentes d’un scénario. Afficher le sens de transition, la date et les hypothèses, sans attribuer automatiquement un comportement futur au prix."
+  ],
+  "OP16": [
+    "Call Wall / Put Wall",
+    "Marquer les strikes dominants par open interest ou exposition absolue, calls et puts séparés, pour une maturité ou un ensemble. Permettre plusieurs niveaux et expliciter le classement. Ne pas les traiter comme des barrières certaines."
+  ],
+  "OP17": [
+    "Zero Gamma Level",
+    "Rechercher toutes les racines de GEX(S) sur un intervalle déclaré en recalculant les Greeks pour chaque spot. Contrôler le résidu et distinguer racine tangente, franchissement et absence de racine. Relier cette vue à OP15."
+  ],
+  "OP18": [
+    "Max Pain",
+    "Minimiser sur les prix de règlement candidats Σ mᵢ OIᵢ max(dᵢ(S−Kᵢ),0), avec d = +1 call et −1 put, par échéance pour options vanilles linéaires. Montrer la courbe, les minima ex æquo et l’âge de l’OI. Indicateur descriptif."
+  ],
+  "OP19": [
+    "Pin Risk",
+    "À proximité d’un strike à l’expiration, simuler les livraisons, l’exercice partiel, l’assignation et l’exposition résiduelle en fonction du règlement et des règles du contrat. Traiter les options réglées en espèces séparément."
+  ],
+  "OP20": [
+    "Gamma Squeeze Detection",
+    "Construire une alerte conditionnelle combinant gamma court supposé, évolution du spot, couverture simulée, liquidité et transactions observées. Afficher chaque critère, hypothèses inverses et faux positifs historiques. Signaler une configuration possible, jamais une intention certaine."
+  ],
+  "OP21": [
+    "0DTE Flow Analytics",
+    "Isoler les expirations de la séance selon calendrier local et heure exacte de règlement. Afficher flux, spreads, primes et sensibilités par temps restant. Exclure les séries après fin de négociation et traiter la limite de maturité nulle."
+  ],
+  "OP22": [
+    "Expected Move",
+    "Comparer l’approximation S × σ_ATM × √T, le coût d’un straddle ATM et les quantiles de la distribution implicite. Montrer horizon, unités et conventions. Distinguer coût de prime, amplitude type et intervalle probabiliste."
+  ],
+  "OP23": [
+    "Risk-Neutral Density",
+    "Pour des calls européens cohérents, calculer f_Q(K) = (∂²C/∂K²) / DF(T) sous actualisation déterministe. Lisser avec contraintes de convexité. Contrôler positivité, masse couverte, queues et moment moyen attendu. Distinguer mesure de valorisation et fréquences historiques."
+  ],
+  "OP24": [
+    "Opening/Closing Flow",
+    "Lire les indicateurs officiels d’ouverture ou fermeture pour chaque côté et catégorie si disponibles. Séparer achat ouverture, achat clôture, vente ouverture et vente clôture. Sans indicateur, afficher « inconnu ». Une variation quotidienne de l’OI ne classe pas chaque transaction."
+  ],
+  "OF01": [
+    "Footprint Chart",
+    "Construire une grille prix × bougie avec volumes exécutés au bid, à l’ask et non classés, nombre de transactions, delta et maximum par prix. Permettre regroupement en ticks, temps, volume ou nombre d’échanges et comparaison horizontale ou diagonale."
+  ],
+  "OF02": [
+    "Volume Delta",
+    "Calculer ΔV = volume initié à l’achat − volume initié à la vente. Afficher valeur brute et ratio au volume classé. La somme des volumes classés et inconnus doit égaler le volume éligible."
+  ],
+  "OF03": [
+    "Cumulative Volume Delta (CVD)",
+    "Cumuler les deltas depuis une ancre explicite, avec remise à zéro par séance ou heure définie. Pour les bougies du CVD, construire hauts et bas depuis la séquence réelle. Après un trou, marquer la discontinuité jusqu’au recalcul."
+  ],
+  "OF04": [
+    "Delta Divergence",
+    "Comparer pivots de prix et de delta ou CVD sur fenêtres synchronisées. Fixer la largeur de confirmation et dater le signal au moment où le pivot est confirmé. Montrer les divergences invalidées."
+  ],
+  "OF05": [
+    "Volume Profile",
+    "Agréger les volumes réellement négociés par tranche de prix sur séance, période ou zone sélectionnée. Autoriser profil composite et profil en développement. Avec données de bougies seules, désactiver le profil exact."
+  ],
+  "OF06": [
+    "Market Profile / TPO",
+    "Compter séparément les périodes de présence par niveau de prix, avec durée et taille de tranche réglables. Afficher lettres TPO, balance initiale et extensions. Préciser les limites d’une reconstitution par hauts et bas."
+  ],
+  "OF07": [
+    "POC / VAH / VAL",
+    "Trouver le maximum du profil puis élargir la zone à partir de ce sommet vers le voisin le plus dense jusqu’au seuil choisi, par exemple 70 %. Définir les règles d’égalité et distinguer profil de temps et de volume."
+  ],
+  "OF08": [
+    "HVN / LVN",
+    "Identifier les pics et creux locaux par fenêtre, seuil de proéminence et espacement minimal. Permettre de superposer profil brut et lissé, avec stabilité des niveaux selon la taille de tranche."
+  ],
+  "OF09": [
+    "VWAP",
+    "Calculer Σ(pᵢ qᵢ)/Σqᵢ sur transactions éligibles de la séance. Utiliser une unité de volume cohérente. Toute approximation par bougies doit afficher le prix de référence et le type de volume."
+  ],
+  "OF10": [
+    "Anchored VWAP",
+    "Reprendre le calcul depuis une date, une publication, une ouverture ou un pivot confirmé. Gérer plusieurs ancres simultanées. Conserver l’instant auquel chaque ancre est devenue connue pour le backtest."
+  ],
+  "OF11": [
+    "VWAP Deviation Bands",
+    "Afficher VWAP ± k × √[Σqᵢ(pᵢ−VWAP)²/Σqᵢ]. Distinguer dispersion pondérée des prix et volatilité des rendements. Ne pas annoncer une couverture gaussienne automatique."
+  ],
+  "OF12": [
+    "Liquidity Heatmap",
+    "Tracer le carnet historique en prix × temps avec intensité des quantités affichées et superposition des transactions. Régler la métrique temporelle, la persistance et l’échelle. Afficher les trous de données et les périodes hors profondeur visible."
+  ],
+  "OF13": [
+    "DOM Ladder",
+    "Créer une échelle verticale centrable avec prix, files bid/ask, quantités cumulées, dernières exécutions, ajouts, retraits et position simulée. Montrer la granularité disponible et permettre de figer le défilement."
+  ],
+  "OF14": [
+    "Time & Sales",
+    "Conserver le ruban des transactions ordonné selon la séquence native. Filtrer par taille, montant, sens et place. Permettre vue brute ou agrégée, accès à l’original, pause et reprise sans perte."
+  ],
+  "OF15": [
+    "Tape Reading",
+    "Mesurer cadence, accélération, tailles répétées, séries d’agresseurs et déplacement du milieu de fourchette. Normaliser par plage horaire. Un clic sur une détection ouvre les transactions correspondantes."
+  ],
+  "OF16": [
+    "Big Trades",
+    "Repérer tailles et notionnels extrêmes par quantile glissant, instrument et place. Afficher concentration, proportion du volume, réaction ultérieure et sens inconnu. Ne pas attribuer une identité au participant."
+  ],
+  "OF17": [
+    "Absorption",
+    "Chercher un volume agressif élevé avec faible progression du prix et réapparition de liquidité passive. Paramétrer fenêtre, volume minimal, déplacement maximal et confirmation. Montrer les épisodes où le niveau a finalement cédé."
+  ],
+  "OF18": [
+    "Exhaustion",
+    "Repérer une baisse de cadence et de volume agressif après impulsion avec faible extension du prix. Distinguer perte d’activité, marché fermé et panne de flux. Dater séparément observation et confirmation."
+  ],
+  "OF19": [
+    "Stacked Imbalances",
+    "Comparer volumes acheteurs et vendeurs en diagonale sur plusieurs niveaux contigus. Paramétrer ratio minimal, volume minimal, longueur de série et traitement du dénominateur nul. Marquer début et fin du groupe."
+  ],
+  "OF20": [
+    "Iceberg Detection",
+    "Repérer les rechargements après exécution. Exploiter les identifiants persistants uniquement si la place en garantit le sens. Sur carnet agrégé, fournir une hypothèse avec incertitude et raisons alternatives."
+  ],
+  "OF21": [
+    "Liquidity Sweeps",
+    "Relier les transactions agressives qui consomment plusieurs prix dans une fenêtre courte. Mesurer niveaux traversés, quantité et retour du prix à horizons choisis. Distinguer consommation par transaction et retrait de cotation."
+  ],
+  "OF22": [
+    "Liquidity Pulling / Stacking",
+    "Ventiler les ajouts et suppressions de liquidité par côté et distance au meilleur prix. Exclure la part exécutée quand elle est identifiable. Avec simples instantanés, afficher uniquement la variation nette observable."
+  ],
+  "OF23": [
+    "Order Flow Imbalance (OFI)",
+    "Pour chaque mise à jour des meilleures limites, contribution = 1[b≥b₀]q_b − 1[b≤b₀]q_b₀ − 1[a≤a₀]q_a + 1[a≥a₀]q_a₀. Les indices 0 désignent l’état précédent. Cumuler sur fenêtre et proposer normalisation par profondeur moyenne."
+  ],
+  "OF24": [
+    "Multi-Level OFI",
+    "Étendre l’OFI à plusieurs rangs du carnet. Conserver le vecteur par rang, tester une pondération décroissante et une régression régularisée hors échantillon. Mesurer l’apport par rapport au seul meilleur niveau."
+  ],
+  "OF25": [
+    "Queue Imbalance",
+    "Calculer (Q_bid − Q_ask)/(Q_bid + Q_ask) sur les meilleures limites puis sur plusieurs niveaux pondérés. Indiquer profondeur et règles de pondération. Retourner indisponible sans quantité."
+  ],
+  "OF26": [
+    "Market By Order (MBO)",
+    "Reconstruire les ordres visibles individuels par identifiant, ajout, modification, suppression et exécution. Respecter les règles de priorité de la place et indiquer les limites d’estimation de la file simulée."
+  ],
+  "OF27": [
+    "Market By Price (MBP)",
+    "Reconstruire la quantité agrégée par prix avec instantané et mises à jour absolues ou incrémentales selon le protocole. Ne pas déduire une priorité individuelle de ces seuls niveaux."
+  ],
+  "OF28": [
+    "VPIN",
+    "Découper le volume en compartiments égaux V, répartir les exécutions à cheval sur deux compartiments puis calculer Σ|V_achat−V_vente|/(N V) sur N compartiments complets de volume classé. Montrer méthode de classification et couverture. Interpréter comme mesure indirecte de déséquilibre."
+  ],
+  "OF29": [
+    "Kyle's Lambda",
+    "Estimer Δmid = α + λ × flux signé + ε sur des intervalles synchronisés. Documenter quantité ou montant, unité de λ, incertitude robuste et sensibilité à l’intervalle. Séparer impact contemporain et prévision."
+  ],
+  "OF30": [
+    "Amihud Illiquidity",
+    "Calculer la moyenne des |rendements journaliers| / volume monétaire journalier sur une période déclarée. Afficher devise, facteur d’échelle et nombre de jours exclus. Suspendre avec de simples comptes de ticks."
+  ],
+  "OF31": [
+    "Adverse Selection",
+    "Pour une exécution passive, calculer le markout s × (mid futur − prix exécuté) aux horizons choisis, avec s = +1 pour l’acheteur passif et −1 pour le vendeur. Isoler la composante de mouvement adverse depuis le mid initial et les effets du spread et des frais."
+  ],
+  "ST01": [
+    "Z-Score",
+    "Calculer zₜ = (xₜ − moyenne passée)/écart-type passé sur une fenêtre excluant xₜ. Proposer une version robuste par médiane et 1,4826 × MAD. Afficher taille utile et statut indisponible si le dénominateur est nul."
+  ],
+  "ST02": [
+    "Hurst Exponent",
+    "Estimer H par analyse des fluctuations redressées (DFA) sur une série définie de rendements ou d’incréments, avec échelles, ordre de tendance et intervalles sur simulations. Tester la stabilité face aux ruptures et à l’autocorrélation courte."
+  ],
+  "ST03": [
+    "AR / MA / ARMA",
+    "Ajuster composantes autorégressives et moyenne mobile des innovations avec ordres p et q. Comparer AIC/BIC dans l’apprentissage, racines, autocorrélations résiduelles et prévisions hors échantillon à une référence naïve."
+  ],
+  "ST04": [
+    "ARIMA / SARIMA",
+    "Gérer différenciation ordinaire et saisonnière, période s et ordres (p,d,q)(P,D,Q). Reconstituer les prévisions en niveaux sans observation future. Afficher éventail prévisionnel, erreurs par horizon et résidus."
+  ],
+  "ST05": [
+    "VAR / VECM",
+    "Utiliser un VAR sur séries stationnaires ou un VECM pour variables intégrées cointégrées de rang adapté. Tester rang de Johansen, retards et termes déterministes. Tracer réponses impulsionnelles avec hypothèses d’identification et bandes d’incertitude."
+  ],
+  "ST06": [
+    "Kalman Filter",
+    "Modéliser un niveau latent ou ratio de couverture dynamique. Définir transitions, observation, covariances Q et R, état initial et innovations standardisées. Réserver le lissage utilisant le futur à l’analyse rétrospective. En simulation utiliser le filtre causal."
+  ],
+  "ST07": [
+    "Hidden Markov Models",
+    "Ajuster un HMM avec distributions d’émission explicites, états, probabilités initiales et matrice de transition. Stabiliser les noms d’états entre réestimations. Afficher probabilités filtrées, durées et incertitude sur le régime."
+  ],
+  "ST08": [
+    "Markov Switching",
+    "Développer une régression ou autorégression à coefficients et variance dépendant d’un état markovien. Comparer versions à variance seule et à coefficients variables. Tester plusieurs initialisations et comparer à une régression sans régime."
+  ],
+  "ST09": [
+    "Ornstein-Uhlenbeck",
+    "Ajuster dX = κ(μ−X)dt + σdW à un spread justifié et stable. Pour un coefficient AR(1) φ compris entre 0 et 1, κ = −ln(φ)/Δt et demi-vie = ln(2)/κ. Signaler les estimations incompatibles avec un retour stationnaire."
+  ],
+  "ST10": [
+    "Granger Causality",
+    "Tester si les retards de X améliorent la prévision de Y conditionnellement aux variables retenues. Tester les deux sens, préciser les retards, corriger la multiplicité et comparer hors échantillon. Ne pas conclure à une causalité économique."
+  ],
+  "ST11": [
+    "Bayesian Inference",
+    "Définir prior, vraisemblance, posterior et distribution prédictive. Fournir un premier modèle conjugué bêta-binomial, puis une régression bayésienne. Tester la sensibilité aux priors et la convergence des chaînes si échantillonnage."
+  ],
+  "ST12": [
+    "Copulas",
+    "Transformer les marginales ajustées en variables uniformes. Comparer copules gaussienne, Student et au moins une famille asymétrique. Mesurer dépendance de queue, qualité d’ajustement et pertes conjointes simulées en stress."
+  ],
+  "ST13": [
+    "Extreme Value Theory",
+    "Proposer dépassements de seuil avec loi de Pareto généralisée et maxima par blocs avec GEV. Vérifier stabilité du seuil, dépendance des extrêmes, effectif et incertitude. Ne pas produire une ES théorique finie si le moment requis n’existe pas."
+  ],
+  "ST14": [
+    "Entropie de Shannon",
+    "Calculer H = −Σpᵢ ln pᵢ sur états ou classes définies à l’avance, avec 0 ln 0 = 0. Afficher aussi H/ln(k) pour k > 1, sensibilité au découpage et taille d’échantillon."
+  ],
+  "ST15": [
+    "Fractal Dimension",
+    "Estimer la dimension de Higuchi sur fenêtres passées, avec k maximal, plage d’échelles et qualité d’ajustement. Tester sur chemins synthétiques et distinguer estimation directe et relation D = 2 − H valable sous hypothèses d’auto-affinité."
+  ],
+  "VO01": [
+    "EGARCH",
+    "Modéliser log(hₜ) en fonction du log de variance retardée, de |z|−E|z| et du choc signé standardisé z. Estimer les paramètres et la distribution des innovations. Comparer l’effet de chocs opposés et la qualité prévisionnelle face au GARCH."
+  ],
+  "VO02": [
+    "GJR-GARCH",
+    "Ajouter au GARCH un terme γ ε² I(ε<0) sur l’innovation passée. Vérifier positivité et persistance selon la distribution choisie. Tracer les réponses aux chocs positifs et négatifs de même amplitude."
+  ],
+  "VO03": [
+    "DCC-GARCH",
+    "Ajuster des volatilités univariées puis Qₜ = (1−a−b)Q̄ + a zₜ₋₁ zₜ₋₁ᵀ + b Qₜ₋₁. Normaliser en corrélations, imposer a,b ≥ 0 et a+b < 1 dans la version stationnaire. Contrôler valeurs propres et synchronisation."
+  ],
+  "VO04": [
+    "HAR-RV",
+    "Prévoir la variance réalisée du prochain jour depuis la dernière variance journalière et ses moyennes hebdomadaires et mensuelles. Paramétrer les fenêtres selon le calendrier. Comparer modèles en niveau et en log, avec correction de retransformation."
+  ],
+  "VO05": [
+    "Heston",
+    "Modéliser dv = κ(θ−v)dt + ξ√v dWᵥ, corrélé au choc du sous-jacent par ρ. Calibrer v₀, κ, θ, ξ, ρ aux options liquides. Signaler la condition de Feller, la méthode de discrétisation et les écarts entre intégration et simulation."
+  ],
+  "VO06": [
+    "SABR",
+    "Sur forward positif, appliquer dF = αF^βdW₁ et dα = ναdW₂ avec corrélation ρ. Documenter quote normale ou lognormale, choix de β et limite ATM. Vérifier ailes, stabilité et arbitrages du smile calibré."
+  ],
+  "VO07": [
+    "Dupire Local Volatility",
+    "Extraire la volatilité locale d’une surface de calls européens lissée. Sous taux et rendement de dividende déterministes, σ²_loc = 2[∂TC + (r−q)K∂KC + qC]/[K²∂KKC]. Écarter les dénominateurs instables et contrôler les prix reconstitués."
+  ],
+  "VO08": [
+    "Merton Jump Diffusion",
+    "Ajouter des sauts de Poisson de multiplicateur J lognormal au mouvement brownien géométrique. Sous mesure de valorisation, compenser la dérive par −λE[J−1]. Comparer série conditionnelle, simulation et limite λ = 0."
+  ],
+  "VO09": [
+    "Bates Model",
+    "Combiner variance de Heston et sauts de prix compensés. Étudier l’identifiabilité des sauts face au skew de variance. Comparer à Heston seul sur des échéances et strikes laissés hors calibration."
+  ],
+  "VO10": [
+    "Rough Volatility",
+    "Implémenter un modèle rough Bergomi avec H entre 0 et 0,5, courbe de variance forward et noyau proportionnel à (t−s)^(H−1/2). Inclure compensation lognormale. Mesurer biais de discrétisation, coût et reproduction du skew court terme."
+  ],
+  "VO11": [
+    "Monte Carlo Simulation",
+    "Séparer simulations historiques sous P et valorisation actualisée sous Q. Choisir nombre de chemins, pas, graine, schéma et réduction de variance. Afficher erreur standard, intervalle, convergence et contrôle par prix analytique lorsque disponible."
+  ],
+  "VO12": [
+    "Quasi-Monte Carlo",
+    "Employer des points de Sobol brouillés avec tailles en puissances de deux. Proposer pont brownien et plusieurs brouillages indépendants. Estimer l’erreur entre réplications et comparer au Monte Carlo classique à budget égal."
+  ],
+  "VO13": [
+    "Brownian Motion",
+    "Générer des incréments √Δt Z centrés, indépendants dans le temps, et corrélés entre actifs selon une matrice valide. Ajouter le mouvement brownien géométrique en solution exacte. Vérifier moyenne, variance et corrélations empiriques."
+  ],
+  "VO14": [
+    "Lévy Processes",
+    "Proposer un processus de Poisson composé et une extension Variance Gamma par changement de temps gamma. Documenter loi, paramétrisation, moments disponibles et ajustement de martingale. Vérifier la distribution des incréments par horizon."
+  ],
+  "VO15": [
+    "Hawkes Processes",
+    "Ajuster des intensités λᵢ(t) = μᵢ + ΣⱼΣ_{tⱼₖ<t} αᵢⱼ exp[−βᵢⱼ(t−tⱼₖ)] pour flux d’événements. Contrôler le rayon spectral de la matrice des intégrales αᵢⱼ/βᵢⱼ, les effets de séance et les résidus après changement de temps."
+  ],
+  "ML01": [
+    "Logistic Regression",
+    "Créer une référence probabiliste régularisée L1/L2. Publier les coefficients sur variables standardisées, la fréquence de base, la calibration et les erreurs par horizon. Sélectionner la pénalisation sur validation temporelle."
+  ],
+  "ML02": [
+    "Random Forest",
+    "Tester plusieurs profondeurs, nombres d’arbres, proportions de variables et tailles minimales de feuille. Mesurer la dispersion entre graines et la performance temporelle réelle. Une erreur out-of-bag seule est insuffisante."
+  ],
+  "ML03": [
+    "XGBoost",
+    "Ajuster un gradient boosting avec objectif adapté à la cible, profondeur, taux d’apprentissage, sous-échantillonnage et régularisation. Arrêter tôt sur un bloc chronologique dédié. Conserver l’itération choisie."
+  ],
+  "ML04": [
+    "LightGBM",
+    "Comparer croissance par feuilles avec limites de profondeur, nombre de feuilles, effectifs minimaux et échantillonnage. Mesurer temps, mémoire, calibration et robustesse aux changements de distribution à budget comparable aux autres modèles."
+  ],
+  "ML05": [
+    "CatBoost",
+    "Exploiter les catégories disponibles à la date d’inférence, par exemple place et session. Utiliser un traitement temporel préservant l’ordre des exemples. Vérifier qu’aucun encodage de catégorie ne contient la cible future et tester les modalités inconnues."
+  ],
+  "ML06": [
+    "Support Vector Machine",
+    "Tester SVC et SVR linéaires ou à noyau RBF avec mise à l’échelle apprise dans chaque fenêtre. Régler C, γ et ε selon le modèle. Calibrer les scores de classification sur un bloc antérieur distinct."
+  ],
+  "ML07": [
+    "K-Means Clustering",
+    "Regrouper des observations standardisées de liquidité, volatilité et tendance. Choisir k sur stabilité et silhouette. Sauvegarder centroïdes, distances et correspondances entre fenêtres. Refuser une interprétation économique automatique des groupes."
+  ],
+  "ML08": [
+    "Isolation Forest",
+    "Ajuster un détecteur d’anomalies sur la période de référence. Montrer score, seuil de queue, taux d’alertes, durée et contexte des anomalies. Une anomalie isolée ne donne aucune direction de prix."
+  ],
+  "ML09": [
+    "Réseaux de neurones",
+    "Créer un perceptron multicouche avec architecture, activation, taux d’apprentissage, dropout, pénalisation, taille de lot et arrêt anticipé documentés. Comparer les courbes d’apprentissage et les résultats de plusieurs graines à une baseline linéaire."
+  ],
+  "ML10": [
+    "LSTM / GRU",
+    "Développer les deux variantes récurrentes pour fenêtres de longueur contrôlée. Préserver l’ordre, réinitialiser les états entre séries indépendantes et traiter les données manquantes. Comparer performance et latence aux modèles tabulaires."
+  ],
+  "ML11": [
+    "Transformers temporels",
+    "Implémenter un modèle séquentiel avec encodage temporel, masquage causal des positions nécessaires et séparation explicite des covariables futures réellement connues. Comparer différentes longueurs de contexte. Tester qu’une modification du futur ne modifie pas une prédiction passée."
+  ],
+  "ML12": [
+    "Reinforcement Learning",
+    "Créer un environnement fermé de simulation avec état observable, actions bornées, inventaire, coûts, latence, récompense nette et contraintes de risque. Comparer une politique apprise, par exemple PPO, à une politique fixe et à l’inaction sur épisodes séparés. Aucune transmission d’ordre."
+  ],
+  "ML13": [
+    "Feature Importance / SHAP",
+    "Combiner importance par permutation en blocs temporels et contributions SHAP locales ou agrégées. Documenter population de référence et traitement des variables corrélées. Vérifier la décomposition dans l’échelle de sortie choisie et éviter les conclusions causales."
+  ],
+  "ML14": [
+    "Ensemble Learning",
+    "Tester moyenne simple, pondération sur validation et empilement de modèles. En stacking, entraîner le second niveau uniquement sur prédictions chronologiques hors pli du premier niveau. Mesurer diversité, corrélation des erreurs et gain marginal net."
+  ],
+  "ML15": [
+    "Model Drift Detection",
+    "Comparer distributions des variables, scores, calibration et erreurs une fois les cibles observables. Configurer taille minimale, seuils et persistance. Journaliser les dérives, suspendre les sorties invalides et exiger une nouvelle validation avant promotion d’une version."
+  ],
+  "PR01": [
+    "Kelly Criterion",
+    "Pour une issue binaire de probabilité p, gain b par unité risquée et perte de 1, calculer f* = p − (1−p)/b. Pour des résultats multiples, maximiser E[ln(1+fR)] sous contraintes. Estimer les paramètres hors optimisation finale, contrôler la positivité du capital et afficher l’incertitude."
+  ],
+  "PR02": [
+    "Fractional Kelly",
+    "Appliquer un coefficient réglable entre 0 et 1 à la fraction de Kelly, puis les plafonds de portefeuille et contraintes de taille. Comparer trajectoires intégrale, demi, quart et taille fixe. Un résultat négatif ne déclenche pas automatiquement une position inverse."
+  ],
+  "PR03": [
+    "Risk Parity",
+    "Calculer les contributions à la volatilité RCᵢ = wᵢ(Σw)ᵢ/√(wᵀΣw). Chercher des contributions égales ou des budgets cibles. Afficher écarts, faisabilité, conditionnement de la covariance et concentration par facteur."
+  ],
+  "PR04": [
+    "Markowitz",
+    "Tracer la frontière moyenne-variance avec coûts de rotation, contraintes de poids, change et levier. Comparer portefeuille de variance minimale, poids égaux et solution à rendement cible. Documenter la régularisation de Σ et l’incertitude sur les rendements."
+  ],
+  "PR05": [
+    "Black-Litterman",
+    "Construire un rendement d’équilibre π = δΣw_ref. Saisir vues absolues et relatives via matrice P, cibles Q, incertitude Ω et paramètre τ. Afficher rendements avant/après, poids et sensibilité à la confiance. Exiger une référence définie pour les devises."
+  ],
+  "PR06": [
+    "Hierarchical Risk Parity",
+    "Transformer corrélations en distances √[(1−ρ)/2], construire le dendrogramme, ordonner les actifs et appliquer une bissection récursive selon les variances des branches. Afficher arbre, contributions et stabilité selon la méthode de liaison."
+  ],
+  "PR07": [
+    "Almgren-Chriss",
+    "Optimiser un calendrier de liquidation virtuelle minimisant coût attendu plus aversion au risque × variance du coût. Calibrer volatilité et impacts temporaire et permanent par instrument. Afficher inventaire restant, participation, coût de retard et frontière risque/coût."
+  ],
+  "PR08": [
+    "Avellaneda-Stoikov",
+    "Simuler une tenue de marché à inventaire limité. Dans la version à prix arithmétique et intensité exponentielle, centre de réservation r = S − qγσ²(T−t). Définir demi-fourchette, probabilité de remplissage, latence, priorité et coût de clôture. Tester les limites d’inventaire."
+  ],
+  "PR09": [
+    "TWAP Execution",
+    "Répartir la quantité cible sur des intervalles de temps admissibles. Arrondir au pas du contrat, reporter le reliquat, suspendre pendant les interruptions et montrer la quantité non exécutée. Comparer au prix d’arrivée et à un benchmark temporel explicite."
+  ],
+  "PR10": [
+    "VWAP Execution",
+    "Répartir la quantité selon une courbe de volume prévue avec les seules observations antérieures. Permettre une adaptation causale et un plafond de participation. Comparer au VWAP réalisé calculé après coup, jamais utilisé à l’avance pour planifier les tranches."
+  ],
+  "PR11": [
+    "Probability of Backtest Overfitting",
+    "Sur une matrice alignée des résultats nets de toutes les variantes, effectuer une validation croisée combinatoire symétrique (CSCV) en blocs pairs. Pour chaque partition, classer hors échantillon le vainqueur en apprentissage. Rapporter la proportion de classements sous la médiane, conventions d’égalité et sensibilité au découpage. Maintenir un véritable test chronologique séparé."
+  ],
+  "PR12": [
+    "Deflated Sharpe Ratio",
+    "Corriger l’évaluation du Sharpe sélectionné pour le nombre d’essais, leur dépendance, la dispersion des Sharpes, la taille d’échantillon, l’asymétrie et la kurtosis. Documenter le Sharpe de référence attendu sous sélection. Signaler toute estimation fragile du nombre effectif d’essais."
+  ],
+  "PR13": [
+    "Monte Carlo Drawdown",
+    "Simuler des trajectoires nettes de coûts avec bootstrap par blocs et scénarios paramétriques justifiés. Pour chaque trajectoire positive, calculer maxₜ(1−Vₜ/max_{s≤t}Vₛ), durée sous le sommet et temps de récupération. Inclure les trajectoires ruinées dans les statistiques et isoler les récupérations censurées."
+  ],
+  "PR14": [
+    "Risk of Ruin",
+    "Définir un seuil de capital ou une rupture de marge, un horizon et une politique de taille. Calculer la fréquence du premier franchissement parmi les trajectoires, avec intervalle d’incertitude et stress de dépendance. Prévoir un état absorbant et afficher une borne supérieure même si aucune ruine n’est observée."
+  ]
+}
